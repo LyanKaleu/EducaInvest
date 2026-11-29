@@ -3,16 +3,24 @@
 Ponto de retomada entre sessões e computadores: aqui fica só **onde estamos**. Regras de trabalho ficam no AGENTS.md; o que já foi entregue e as decisões antigas, no [HISTORICO.md](HISTORICO.md).
 Ao fechar um PR, a linha dele vai para o HISTORICO.md, e este arquivo muda só se a fase, o próximo passo ou o backlog mudou.
 
-**Atualizado em:** 18/11/2026 · **Branch de integração:** `develop` · **Vitrine:** `main`
+**Atualizado em:** 29/11/2026 · **Branch de integração:** `develop` · **Vitrine:** `main`
 
 ## Em andamento
-O MVP está completo e na `main` (PRs #1 a #41). Na branch `chore/subagentes-papeis`: subagentes `produto`, `designer` e `seguranca` e o contexto enxuto (AGENTS.md sem o que o código já mostra, histórico no HISTORICO.md).
+O MVP está completo e na `main` (PRs #1 a #43, sem nada aberto). Retomada em 29/11/2026, depois de 11 dias parado: fechar a v1.0.0, corrigir a #14 e começar a próxima fase pelo fluxo de análise (o agente entrevista, o grupo responde e sai um BRD), puxado pela pesquisa com o público.
+
+## Handoff
+Três linhas para quem pegar a próxima sessão (Claude, Codex ou Gemini). Reescreva ao sair.
+- **Onde parei:** ESTADO.md e HISTORICO.md atualizados. Em paralelo, três rascunhos: plano da #14, notas da release v1.0.0 e perguntas para o BRD da próxima fase.
+- **O que não deu certo:** nada nesta retomada.
+- **Em aberto:** quem paga pelo produto (escola, professor ou aluno) e se o universitário entra sem turma. As duas definem a próxima fase.
 
 ## Próximo passo
 1. Ligar CodeQL e Dependabot security updates no GitHub (os dois olham a `main`, que já recebeu o merge).
 2. Release `v1.0.0` na `main`. O deploy é interno: nada sobre ele entra no README nem nas notas da release.
-3. Executor de migrações (scripts SQL numerados com `PRAGMA user_version`), antes da primeira alteração de tabela com dados no deploy.
-4. PWA sobre o visual novo: manifest e service worker, sobre o JS de melhoria progressiva que já existe em `app/static/js/`. O botão de troca de tema entra junto (veja o backlog).
+3. Corrigir a #14 (id gigante na URL responde 500 em vez de 404), com TDD.
+4. Fluxo de análise da próxima fase. A pesquisa com o público (15 respostas, quase todas de universitários) aponta para universitários sem turma, metas, conteúdo de investimento e a privacidade explicada na tela. A análise detalhada fica nas notas privadas.
+5. Executor de migrações (scripts SQL numerados com `PRAGMA user_version`), antes da primeira alteração de tabela com dados no deploy.
+6. PWA sobre o visual novo: manifest e service worker, sobre o JS de melhoria progressiva que já existe em `app/static/js/`. O botão de troca de tema entra junto (veja o backlog).
 
 Arquitetura decidida em 16/11/2026 (monólito Flask em camadas, `sqlite3` sem ORM, PostgreSQL só com gatilho): o porquê, os limites e os gatilhos ficam no AGENTS.md, seção "Arquitetura".
 
