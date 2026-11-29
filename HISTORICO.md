@@ -36,6 +36,7 @@ A especificação v2 está em [docs/ESPECIFICACAO.md](docs/ESPECIFICACAO.md).
 | Camada de hover e toque do taste-skill (sublinhado com reserva, hover firme na borda, hover do link só com mouse) | #41 |
 | Subagentes `produto`, `designer` e `seguranca`, AGENTS.md enxuto com o histórico movido para cá e skills do projeto versionadas em `.claude/skills/` | #42 |
 | `main` atualizada com os PRs #36 a #42 | #43 |
+| Id gigante na URL responde 404 em vez de 500: conversor `<id:...>` em `app/db.py` e meta-teste sobre toda rota com id (issue #14) | #46 |
 
 ## Decisões registradas
 - **Hospedagem:** Fly e Render foram descartados: a Fly exige cartão e o Render grátis apaga o SQLite quando o app dorme. Container (`gunicorn`, `Dockerfile`) só volta se o banco sair do SQLite local.
