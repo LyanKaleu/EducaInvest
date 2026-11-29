@@ -171,14 +171,14 @@ def criar() -> ResponseReturnValue:
 # ---------------------------------------------------------------------------
 
 
-@bp.get("/<int:lancamento_id>/editar")
+@bp.get("/<id:lancamento_id>/editar")
 def editar(lancamento_id: int) -> ResponseReturnValue:
     """Formulário de edição de um lançamento do aluno."""
     lancamento = _buscar_ou_404(lancamento_id)
     return _render_form(_form_do_registro(lancamento), lancamento=lancamento)
 
 
-@bp.post("/<int:lancamento_id>/editar")
+@bp.post("/<id:lancamento_id>/editar")
 def atualizar(lancamento_id: int) -> ResponseReturnValue:
     """Grava a edição de um lançamento do aluno."""
     lancamento = _buscar_ou_404(lancamento_id)
@@ -212,7 +212,7 @@ def atualizar(lancamento_id: int) -> ResponseReturnValue:
 # ---------------------------------------------------------------------------
 
 
-@bp.get("/<int:lancamento_id>/excluir")
+@bp.get("/<id:lancamento_id>/excluir")
 def confirmar_exclusao(lancamento_id: int) -> ResponseReturnValue:
     """Pede a confirmação antes de excluir o lançamento."""
     lancamento = _buscar_ou_404(lancamento_id)
@@ -221,7 +221,7 @@ def confirmar_exclusao(lancamento_id: int) -> ResponseReturnValue:
     )
 
 
-@bp.post("/<int:lancamento_id>/excluir")
+@bp.post("/<id:lancamento_id>/excluir")
 def excluir(lancamento_id: int) -> ResponseReturnValue:
     """Exclui um lançamento do aluno."""
     with obter_conexao():

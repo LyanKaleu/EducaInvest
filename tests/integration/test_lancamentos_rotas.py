@@ -305,6 +305,13 @@ def test_editar_inexistente_retorna_404(cliente: FlaskClient) -> None:
     assert cliente.get("/lancamentos/9999/editar").status_code == 404
 
 
+def test_editar_com_id_gigante_retorna_404(cliente: FlaskClient) -> None:
+    # Acima de 2**63 - 1 o sqlite3 não converte o id (issue #14).
+    resposta = cliente.get("/lancamentos/99999999999999999999/editar")
+
+    assert resposta.status_code == 404
+
+
 def test_editar_lancamento_de_outro_aluno_retorna_404(
     cliente_outro_aluno: FlaskClient, lancamento_existente: dict[str, int]
 ) -> None:

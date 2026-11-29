@@ -34,6 +34,9 @@ A especificação v2 está em [docs/ESPECIFICACAO.md](docs/ESPECIFICACAO.md).
 | Tema escuro automático pelo tema do sistema (sem botão e sem JavaScript), cores só nos tokens e contraste AA testado nos dois temas | #38 |
 | Movimento do transitions.dev com JS puro como melhoria progressiva: toast de sucesso com check que some sozinho, campo com erro tremendo, pílula no Gasto/Entrada, XP rolando num tambor e barra do nível enchendo, troca de página com direção e quiz em cascata | #40 |
 | Camada de hover e toque do taste-skill (sublinhado com reserva, hover firme na borda, hover do link só com mouse) | #41 |
+| Subagentes `produto`, `designer` e `seguranca`, AGENTS.md enxuto com o histórico movido para cá e skills do projeto versionadas em `.claude/skills/` | #42 |
+| `main` atualizada com os PRs #36 a #42 | #43 |
+| Id gigante na URL responde 404 em vez de 500: conversor `<id:...>` em `app/db.py` e meta-teste sobre toda rota com id (issue #14) | #46 |
 
 ## Decisões registradas
 - **Hospedagem:** Fly e Render foram descartados: a Fly exige cartão e o Render grátis apaga o SQLite quando o app dorme. Container (`gunicorn`, `Dockerfile`) só volta se o banco sair do SQLite local.
@@ -46,3 +49,10 @@ A especificação v2 está em [docs/ESPECIFICACAO.md](docs/ESPECIFICACAO.md).
   - Por que não agora: o projeto já faz SDD (plan mode com a tarefa em 4 campos e seams, `ESPECIFICACAO.md`, `INVARIANTES.md`, PR com evidência). O `apply` roda todas as tarefas de uma vez, sem o teste vermelho por fatia nem o `revisor`. O `openspec init` escreve em `.claude/` (O3) e traz Node, e a pasta `openspec/` na raiz ficaria pública, enquanto a `docs/` é privada.
   - O que ele teria de bom: spec separada por funcionalidade e atualizada a cada mudança, em vez de um documento único que alguém precisa lembrar de atualizar.
   - Quando reavaliar: quando a `ESPECIFICACAO.md` ficar desatualizada ou pesada demais. O teste seria uma mudança só, numa branch, usando só o `propose` e implementando com o TDD de sempre.
+- **Claude Ship (agentes de PR da Anthropic: Code Review, PR Steward e Claude Approvals, e o `/ship`)**, avaliado em 29/11/2026 e fora de alcance. É só para os planos Team e Enterprise, com uso cobrado à parte, por token.
+  - Mesmo com acesso, só o Code Review encaixa, em modo de observação, ao lado do `revisor`. O PR Steward corrige o CI sozinho, e o TDD aqui pede o teste vermelho primeiro. O Approvals aprova sem humano, e as zonas O1 a O3 pedem aprovação explícita.
+- **ai-memory (memória entre agentes, servidor local em Rust com ganchos e MCP)**, avaliado e testado em 29/11/2026 e descartado no mesmo dia. Também foi descartada a equipe de agentes no PC (Codex revisando, Gemini e Antigravity prototipando).
+  - O que ele traz: o handoff quando se troca de agente no meio da tarefa, entre computadores ou numa equipe com servidor compartilhado.
+  - Por que não: o projeto usa um agente por vez, e boa parte do trabalho roda em sessões na nuvem, que não alcançam o `localhost` do PC. Sem um provedor de IA configurado, o resumo da sessão é só a lista de prompts e de ferramentas, sem decisões nem tentativas. No Windows nativo ele é experimental, e configurar mais três CLIs pesava no PC.
+  - Fica assim: Claude implementa, os subagentes `revisor` e `seguranca` revisam em contexto novo, o gate no CI barra o erro e o humano faz o merge. A seção Handoff do ESTADO.md faz o papel da memória entre sessões.
+  - Quando reavaliar: se o grupo passar a revezar agentes na mesma tarefa ou quiser uma memória compartilhada.

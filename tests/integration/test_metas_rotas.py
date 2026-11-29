@@ -225,6 +225,15 @@ def test_aporte_em_meta_inexistente_retorna_404(cliente: FlaskClient) -> None:
     assert aportar(cliente, 999, "50,00").status_code == 404
 
 
+def test_aporte_em_meta_com_id_gigante_retorna_404(
+    cliente: FlaskClient,
+) -> None:
+    # Acima de 2**63 - 1 o sqlite3 não converte o id (issue #14).
+    resposta = aportar(cliente, 99999999999999999999, "50,00")
+
+    assert resposta.status_code == 404
+
+
 # ---------------------------------------------------------------------------
 # Reenvio (N2): o mesmo envio grava uma vez só
 # ---------------------------------------------------------------------------

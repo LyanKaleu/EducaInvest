@@ -84,7 +84,7 @@ def criar_turma() -> ResponseReturnValue:
     return redirect(url_for(".turmas"))
 
 
-@bp.get("/turmas/<int:turma_id>")
+@bp.get("/turmas/<id:turma_id>")
 def turma(turma_id: int) -> ResponseReturnValue:
     """Painel da turma: agregados e linha por aluno, sem reais nem e-mail."""
     # Turma de outro professor também dá 404: não revela que o id existe.

@@ -163,7 +163,7 @@ def _recusa_do_aporte(meta: dict, dados: dict) -> ResponseReturnValue | None:
     return None
 
 
-@bp.post("/<int:meta_id>/aportes")
+@bp.post("/<id:meta_id>/aportes")
 def aportar(meta_id: int) -> ResponseReturnValue:
     """Registra um aporte na meta, limitado ao que falta para o alvo."""
     meta = _com_progresso(_buscar_ou_404(meta_id))
