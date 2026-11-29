@@ -6,21 +6,20 @@ Ao fechar um PR, a linha dele vai para o HISTORICO.md, e este arquivo muda só s
 **Atualizado em:** 29/11/2026 · **Branch de integração:** `develop` · **Vitrine:** `main`
 
 ## Em andamento
-O MVP está completo e na `main` (PRs #1 a #43, sem nada aberto). Retomada em 29/11/2026, depois de 11 dias parado: fechar a v1.0.0, corrigir a #14 e começar a próxima fase pelo fluxo de análise (o agente entrevista, o grupo responde e sai um BRD), puxado pela pesquisa com o público.
+O MVP está completo e na `main` (PRs #1 a #43, sem nada aberto). Retomada em 29/11/2026, depois de 11 dias parado: fechar a v1.0.0 e começar a próxima fase pelo fluxo de análise (o agente entrevista, o grupo responde e sai um BRD), puxado pela pesquisa com o público.
 
 ## Handoff
 Três linhas para quem pegar a próxima sessão (Claude, Codex ou Gemini). Reescreva ao sair.
-- **Onde parei:** ESTADO.md e HISTORICO.md atualizados. Em paralelo, três rascunhos: plano da #14, notas da release v1.0.0 e perguntas para o BRD da próxima fase.
-- **O que não deu certo:** nada nesta retomada.
+- **Onde parei:** PR da #14 aberto para a `develop`. Rascunhos prontos, fora do repositório: notas da release v1.0.0 e o BRD da próxima fase com as perguntas da entrevista.
+- **O que não deu certo:** na #14, o `int(max=...)` do Werkzeug responde 405 (e não 404) no POST que tem GET no mesmo caminho. Por isso entrou o conversor `<id:...>` em `app/db.py`.
 - **Em aberto:** quem paga pelo produto (escola, professor ou aluno) e se o universitário entra sem turma. As duas definem a próxima fase.
 
 ## Próximo passo
 1. Ligar CodeQL e Dependabot security updates no GitHub (os dois olham a `main`, que já recebeu o merge).
 2. Release `v1.0.0` na `main`. O deploy é interno: nada sobre ele entra no README nem nas notas da release.
-3. Corrigir a #14 (id gigante na URL responde 500 em vez de 404), com TDD.
-4. Fluxo de análise da próxima fase. A pesquisa com o público (15 respostas, quase todas de universitários) aponta para universitários sem turma, metas, conteúdo de investimento e a privacidade explicada na tela. A análise detalhada fica nas notas privadas.
-5. Executor de migrações (scripts SQL numerados com `PRAGMA user_version`), antes da primeira alteração de tabela com dados no deploy.
-6. PWA sobre o visual novo: manifest e service worker, sobre o JS de melhoria progressiva que já existe em `app/static/js/`. O botão de troca de tema entra junto (veja o backlog).
+3. Fluxo de análise da próxima fase. A pesquisa com o público (15 respostas, quase todas de universitários) aponta para universitários sem turma, metas, conteúdo de investimento e a privacidade explicada na tela. A análise detalhada fica nas notas privadas.
+4. Executor de migrações (scripts SQL numerados com `PRAGMA user_version`), antes da primeira alteração de tabela com dados no deploy.
+5. PWA sobre o visual novo: manifest e service worker, sobre o JS de melhoria progressiva que já existe em `app/static/js/`. O botão de troca de tema entra junto (veja o backlog).
 
 Arquitetura decidida em 16/11/2026 (monólito Flask em camadas, `sqlite3` sem ORM, PostgreSQL só com gatilho): o porquê, os limites e os gatilhos ficam no AGENTS.md, seção "Arquitetura".
 
@@ -29,7 +28,6 @@ Arquitetura decidida em 16/11/2026 (monólito Flask em camadas, `sqlite3` sem OR
 - #6 professor exclui turma vazia (bloqueada com alunos). `PRAGMA foreign_keys` já fica ligado na conexão (`app/db.py`), então o `ON DELETE CASCADE` de `matriculas` já funciona: falta só a rota de exclusão.
 - #7 busca/filtro na lista de turmas
 - #33 verificador de tipos (mypy ou pyright) no gate: dependência nova, zona O3, precisa de aprovação
-- #14 id gigante na URL responde 500 em vez de 404 (metas e lançamentos)
 - Limite de login vale por processo e zera ao reiniciar (`limite_service.py`). Se o deploy passar a ter vários workers, mover a contagem para o banco.
 - Aceitar aporte acima da meta junto com "desfazer aporte" (hoje o aporte para no que falta, porque não há como desfazer)
 - **Universitários:** usar o app sem entrar numa turma, já que nem sempre há um professor acompanhando. A faixa de 16 a 24 anos já cobre esse público.
